@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Affirmation Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f8f8f1;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-strong: #ffffff;
+        --ink: #22242c;
+        --ink-soft: #5d6474;
+        --border: rgba(34, 36, 44, 0.14);
+        --ring: rgba(60, 132, 246, 0.34);
+        --primary: #1f6eff;
+        --primary-soft: #edf3ff;
+        --shadow: 0 28px 80px rgba(24, 31, 58, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(900px 520px at 6% 8%, rgba(139, 195, 255, 0.24), transparent 62%),
+          radial-gradient(760px 520px at 100% 0%, rgba(255, 203, 145, 0.26), transparent 58%),
+          radial-gradient(1000px 560px at 50% 104%, rgba(182, 233, 219, 0.32), transparent 60%),
+          var(--bg);
+        padding: 32px 18px;
+        display: grid;
+        place-items: center;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(18, 22, 34, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 22, 34, 0.03) 1px, transparent 1px);
+        background-size: 54px 54px;
+        mask-image: radial-gradient(100% 100% at 50% 30%, black 35%, transparent 92%);
+      }
+
+      .wrap {
+        width: min(980px, 100%);
+        display: grid;
+        gap: 18px;
+        animation: fade-up 560ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 6px 0 0;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: clamp(34px, 4vw, 52px);
+        line-height: 0.96;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+      }
+
+      .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.7);
+        color: #394054;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        padding: 7px 11px;
+        backdrop-filter: blur(8px);
+      }
+
+      .panel {
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        backdrop-filter: blur(8px);
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        min-height: 356px;
+      }
+
+      @media (max-width: 820px) {
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .profile {
+        border-right: 1px solid var(--border);
+        padding: 26px;
+        display: grid;
+        align-content: start;
+        gap: 14px;
+        background: linear-gradient(180deg, rgba(31, 110, 255, 0.04), rgba(31, 110, 255, 0.01));
+      }
+
+      @media (max-width: 820px) {
+        .profile {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+
+      .avatar {
+        width: min(100%, 204px);
+        aspect-ratio: 1 / 1;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 28px rgba(29, 49, 92, 0.15);
+        background: linear-gradient(130deg, #f8fbff, #eef5ff 38%, #fef6ea);
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .fallback {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        font-size: 46px;
+        font-weight: 800;
+        color: #31405f;
+      }
+
+      .author {
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: 800;
+      }
+
+      .author-note {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+
+      .content {
+        padding: 28px;
+        display: grid;
+        align-content: start;
+        gap: 16px;
+      }
+
+      blockquote {
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: var(--surface-strong);
+        padding: 28px 26px;
+        font-size: clamp(25px, 3vw, 34px);
+        line-height: 1.23;
+        letter-spacing: -0.012em;
+        font-weight: 700;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      blockquote::before {
+        content: '"';
+        color: #a9b8d8;
+      }
+
+      .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .small {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+
+      a {
+        color: #1f5edc;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .controls {
+        border-top: 1px solid var(--border);
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.88));
+      }
+
+      .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        appearance: none;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: #1f2a44;
+        font-weight: 700;
+        font-family: inherit;
+        padding: 10px 14px;
+        cursor: pointer;
+        transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        border-color: #95b4ff;
+        box-shadow: 0 8px 18px rgba(28, 72, 166, 0.12);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .primary {
+        background: linear-gradient(180deg, #1f6eff, #1a5be0);
+        border-color: #1752ca;
+        color: #fff;
+      }
+
+      .primary:hover {
+        border-color: #184ebc;
+        box-shadow: 0 10px 24px rgba(31, 110, 255, 0.26);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <div>
+          <h1>Daily Affirmations</h1>
+        </div>
+        <div class="meta">
+          <span class="chip" id="counter">0 / 0</span>
+          <span class="chip">Keys: Left / Right</span>
+        </div>
+      </header>
+
+      <section class="panel" aria-live="polite">
+        <div class="card-grid">
+          <aside class="profile">
+            <div class="avatar">
+              <div class="fallback" id="fallback">?</div>
+              <img id="avatarImg" alt="" hidden />
+            </div>
+            <div class="author" id="author">Author</div>
+            <p class="author-note" id="authorNote">Affirmation source.</p>
+          </aside>
+
+          <div class="content">
+            <blockquote id="affirmation">Affirmation goes here.</blockquote>
+            <div class="meta-row">
+              <p class="small"><a id="wikiLink" href="#" target="_blank" rel="noreferrer" hidden>View source profile</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <p class="small" id="hint">Tip: press shuffle for a surprise card.</p>
+          <div class="buttons">
+            <button id="prevBtn" type="button">Previous</button>
+            <button id="shuffleBtn" type="button">Shuffle</button>
+            <button id="nextBtn" class="primary" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Content curated to remove repeated meanings and non-affirmation lines.
+      const DATA = [
+              {
+                      "author": "Michael Jackson",
+                      "wikiName": "Michael Jackson",
+                      "theme": "Entertainment",
+                      "affirmation": "Thriller, 100 Million Sales, Sell Out Stadiums"
+              },
+              {
+                      "author": "Scott Adams",
+                      "wikiName": "Scott Adams",
+                      "theme": "Art/Comics",
+                      "affirmation": "I, Scott Adams, will be a syndicated cartoonist"
+              },
+              {
+                      "author": "Jim Carrey",
+                      "wikiName": "Jim Carrey",
+                      "theme": "Entertainment",
+                      "affirmation": "Check for $10 million for 'acting services rendered'"
+              },
+              {
+                      "author": "Muhammad Ali",
+                      "wikiName": "Muhammad Ali",
+                      "theme": "Sports",
+                      "affirmation": "I am the greatest"
+              },
+              {
+                      "author": "Oprah Winfrey",
+                      "wikiName": "Oprah Winfrey",
+                      "theme": "Business/Entertainment",
+                      "affirmation": "I am grateful for [desire]. I know that it is already mine. I am open to receiving it in any way, shape, or form."
+              },
+              {
+                      "author": "Conor McGregor",
+                      "wikiName": "Conor McGregor",
+                      "theme": "Sports",
+                      "affirmation": "I don't want to be anything, I AM everything I want to be. I am already there."
+              },
+              {
+                      "author": "Conor McGregor",
+                      "wikiName": "Conor McGregor",
+                      "theme": "Sports",
+                      "affirmation": "My name is Conor McGregor—and I am not here to compete"
+              },
+              {
+                      "author": "Jennifer Lopez",
+                      "wikiName": "Jennifer Lopez",
+                      "theme": "Entertainment",
+                      "affirmation": "I am youthful and timeless at every age"
+              },
+              {
+                      "author": "Jennifer Lopez",
+                      "wikiName": "Jennifer Lopez",
+                      "theme": "Entertainment",
+                      "affirmation": "I am whole. I am good on my own. I love myself. I love you, Jennifer. I love the universe, the universe loves me. God loves me. I am enough."
+              },
+              {
+                      "author": "Lady Gaga",
+                      "wikiName": "Lady Gaga",
+                      "theme": "Entertainment",
+                      "affirmation": "Music is my life. The fame is inside of me. I'm going to make a number one record with number one hits."
+              },
+              {
+                      "author": "Tony Robbins",
+                      "wikiName": "Tony Robbins",
+                      "theme": "Business/Motivation",
+                      "affirmation": "I now command my subconscious mind to direct me in helping as many people as possible today by giving me the strength, the emotion, the persuasion, the humor, the brevity-whatever it takes to show these people and get these people to better their lives now."
+              },
+              {
+                      "author": "Tony Robbins",
+                      "wikiName": "Tony Robbins",
+                      "theme": "Business/Motivation",
+                      "affirmation": "God's wealth is circulating in my life. His wealth flows to me in avalanches of abundance. All my needs, desires and goals are met instantaneously by infinite intelligence and I give thanks for all my good now and for all Gods riches for I am one with God and God is everything."
+              },
+              {
+                      "author": "Tony Robbins",
+                      "wikiName": "Tony Robbins",
+                      "theme": "Business/Motivation",
+                      "affirmation": "Now I am the Voice. I will LEAD, not follow. I will BELIEVE, not doubt. I will CREATE, not destroy. I am a Force for GOOD. I am a Leader. Defy the odds! Set a new standard! Step up!"
+              },
+              {
+                      "author": "Simone Biles",
+                      "wikiName": "Simone Biles",
+                      "theme": "Sports",
+                      "affirmation": "How courageous, how brave I am"
+              },
+              {
+                      "author": "Tiger Woods",
+                      "wikiName": "Tiger Woods",
+                      "theme": "Sports",
+                      "affirmation": "My power is great. I smile at obstacles! I believe in me. I focus and give it my all."
+              },
+              {
+                      "author": "Bruce Lee",
+                      "wikiName": "Bruce Lee",
+                      "theme": "Sports/Entertainment",
+                      "affirmation": "I am the best. I can do it alone. God is always with me. I am a winner. Today is my day."
+              },
+              {
+                      "author": "Louise Hay",
+                      "wikiName": "Louise Hay",
+                      "theme": "Self-help/Writing",
+                      "affirmation": "I am deeply fulfilled by all that I do"
+              },
+              {
+                      "author": "Louise Hay",
+                      "wikiName": "Louise Hay",
+                      "theme": "Self-help/Writing",
+                      "affirmation": "I am healthy, whole, and complete"
+              },
+              {
+                      "author": "Louise Hay",
+                      "wikiName": "Louise Hay",
+                      "theme": "Self-help/Writing",
+                      "affirmation": "I am loved, and I am at peace"
+              },
+              {
+                      "author": "Louise Hay",
+                      "wikiName": "Louise Hay",
+                      "theme": "Self-help/Writing",
+                      "affirmation": "I am in perfect health"
+              },
+              {
+                      "author": "Kanye West",
+                      "wikiName": "Kanye West",
+                      "theme": "Entertainment",
+                      "affirmation": "I am a god"
+              },
+              {
+                      "author": "Ray Lewis",
+                      "wikiName": "Ray Lewis",
+                      "theme": "Sports",
+                      "affirmation": "I can achieve greatness. I love and accept myself for who I am. My life matters. My future is bright. I am powerful."
+              },
+              {
+                      "author": "Lewis Howes",
+                      "wikiName": "Lewis Howes",
+                      "theme": "Business/Motivation",
+                      "affirmation": "I am capable of achieving greatness"
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1753414602107596967",
+                      "affirmation": "Happiness is something I can allow myself to access, right here, right now, without needing any external conditions giving me permission to do so.",
+                      "rubiIndex": 1
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1743098180894605521",
+                      "affirmation": "I RAW DOG REALITY",
+                      "rubiIndex": 3
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1852407263274905709",
+                      "affirmation": "The Universe Is Constantly Conspiring In My Favour. Good Fortune Is My Constant Companion.",
+                      "rubiIndex": 4
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1971570692610265133",
+                      "affirmation": "Despite what it might look like on the media… We are living in the most PEACEFUL, most PROSPEROUS and ABUNDANT times in ALL of recorded human history.",
+                      "rubiIndex": 6
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1731009586013061566",
+                      "affirmation": "WHAT I WANT, WANTS ME.",
+                      "rubiIndex": 8
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/2007482293812961368",
+                      "affirmation": "all the good I do, all the love I give, and all the joy I inspire, returns back to me a million fold",
+                      "rubiIndex": 10
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1799345487998574609",
+                      "affirmation": "I WAS BORN LUCKY",
+                      "rubiIndex": 11
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1994851169349636312",
+                      "affirmation": "MY TIMING IS ALWAYS PERFECT",
+                      "rubiIndex": 12
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1708244945558241682",
+                      "affirmation": "EVERYWHERE I LOOK I SEE ABUNDANT OPPORTUNITY",
+                      "rubiIndex": 13
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1880948913714409693",
+                      "affirmation": "IN 2026 WE ARE MAKING MORE MONEY THAN ANY OTHER YEAR BEFORE IT - COMBINED.",
+                      "rubiIndex": 14
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1735187962156200041",
+                      "affirmation": "all the good I do, and all the love I give, and all the joy I inspire, returns back to me a million fold ♾️⚡️",
+                      "rubiIndex": 16
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1735188391011164197",
+                      "affirmation": "I am BLESSED in my coming in, and I am BLESSED in my going out.",
+                      "rubiIndex": 17
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1945679977011458296",
+                      "affirmation": "MY TIMING IS ALWAYS PERFECT",
+                      "rubiIndex": 18
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1897602885396856897",
+                      "affirmation": "The Universe Is Constantly Conspiring In My Favour. Good Fortune Is My Constant Companion.",
+                      "rubiIndex": 19
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1993982191878242521",
+                      "affirmation": "at some point you gotta assume that you’re the luckiest person on earth and go through life without overthinking everything.",
+                      "rubiIndex": 20
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1823197460287909938",
+                      "affirmation": "I have a fertile mind, ever-ready to be impregnated by the seeds of wisdom.",
+                      "rubiIndex": 21
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1881535838825378030",
+                      "affirmation": "McDONALDS MAKES YOU RICH",
+                      "rubiIndex": 23
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1848715495685689628",
+                      "affirmation": "I LOVE HOW CONSISTENTLY REALITY EFFORTLESSLY BENDS TO MY WILL",
+                      "rubiIndex": 25
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1983048560888410123",
+                      "affirmation": "The Universe Is Constantly Conspiring In My Favour. Good Fortune Is My Constant Companion.",
+                      "rubiIndex": 26
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1719221908548575520",
+                      "affirmation": "I LIVE A LIFE FULL OF MAGIC THE UNIVERSE AND ITS CONTENTS CONSTANTLY CONSPIRE IN MY FAVOUR",
+                      "rubiIndex": 27
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1821199075846582551",
+                      "affirmation": "everything good comes easy to me",
+                      "rubiIndex": 28
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1894663692744364177",
+                      "affirmation": "MY TIMING IS ALWAYS FUCKING PERFECT",
+                      "rubiIndex": 30
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1747451587717718514",
+                      "affirmation": "The Universe Is Constantly Conspiring In My Favour. Good Fortune Is My Constant Companion.",
+                      "rubiIndex": 31
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1856630028974596164",
+                      "affirmation": "MY KARMA BANK ACCOUNT IS LOADED",
+                      "rubiIndex": 33
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1841435136904331427",
+                      "affirmation": "WHAT I WANT, WANTS ME.",
+                      "rubiIndex": 34
+              },
+              {
+                      "author": "DR22 Ω @DejaRu22",
+                      "wikiName": "",
+                      "theme": "X Affirmation",
+                      "source": "x",
+                      "sourceUrl": "https://x.com/DejaRu22",
+                      "sourceLabel": "View @DejaRu22 on X",
+                      "profileImage": "https://pbs.twimg.com/profile_images/1998774445671067650/6zQGi6pT.jpg",
+                      "tweetUrl": "https://twitter.com/DejaRu22/status/1833699635191566821",
+                      "affirmation": "God was in his bag when he made me",
+                      "rubiIndex": 35
+              }
+      ];
+
+      function normalize(text) {
+        return text.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+      }
+
+      function dedupeByAffirmation(items) {
+        const seen = new Set();
+        const out = [];
+        for (const item of items) {
+          const key = normalize(item.affirmation);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push(item);
+        }
+        return out;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const state = {
+        items: shuffle(DATA),
+        index: 0,
+        cache: new Map()
+      };
+
+      const authorEl = document.getElementById("author");
+      const authorNoteEl = document.getElementById("authorNote");
+      const affirmationEl = document.getElementById("affirmation");
+      const counterEl = document.getElementById("counter");
+      const avatarImg = document.getElementById("avatarImg");
+      const fallbackEl = document.getElementById("fallback");
+      const wikiLink = document.getElementById("wikiLink");
+
+      function initials(name) {
+        const parts = name.trim().split(/\s+/).filter(Boolean);
+        const a = parts[0] ? parts[0][0] : "?";
+        const b = parts.length > 1 ? parts[parts.length - 1][0] : "";
+        return (a + b).toUpperCase();
+      }
+
+      async function fetchWiki(personName) {
+        const encoded = encodeURIComponent(personName);
+        const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encoded}`;
+        try {
+          const res = await fetch(url, { headers: { accept: "application/json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          return {
+            title: json.title || personName,
+            thumbnailUrl: json.thumbnail && json.thumbnail.source ? json.thumbnail.source : "",
+            wikiUrl: json.content_urls && json.content_urls.desktop && json.content_urls.desktop.page ? json.content_urls.desktop.page : `https://en.wikipedia.org/wiki/${encoded}`
+          };
+        } catch {
+          return {
+            title: personName,
+            thumbnailUrl: "",
+            wikiUrl: `https://en.wikipedia.org/wiki/${encoded}`
+          };
+        }
+      }
+
+      async function render() {
+        const item = state.items[state.index];
+        authorEl.textContent = item.author;
+        authorNoteEl.textContent = item.source === "x" ? "Affirmation from X post." : (item.wikiName ? "Affirmation source profile." : "Practice card.");
+        affirmationEl.textContent = item.affirmation;
+        counterEl.textContent = `${state.index + 1} / ${state.items.length}`;
+        fallbackEl.textContent = initials(item.author);
+
+        if (item.profileImage) {
+          wikiLink.hidden = false;
+          wikiLink.href = item.tweetUrl || item.sourceUrl || "#";
+          wikiLink.textContent = item.tweetUrl ? "View on X" : (item.sourceLabel || "View source profile");
+          avatarImg.src = item.profileImage;
+          avatarImg.alt = item.author;
+          avatarImg.hidden = false;
+          fallbackEl.style.display = "none";
+          return;
+        }
+
+        if (!item.wikiName) {
+          wikiLink.hidden = true;
+          avatarImg.hidden = true;
+          avatarImg.removeAttribute("src");
+          fallbackEl.style.display = "grid";
+          return;
+        }
+
+        let info = state.cache.get(item.wikiName);
+        if (!info) {
+          info = await fetchWiki(item.wikiName);
+          state.cache.set(item.wikiName, info);
+        }
+
+        wikiLink.hidden = false;
+        wikiLink.href = info.wikiUrl;
+        wikiLink.textContent = `View ${item.author} profile`;
+
+        if (info.thumbnailUrl) {
+          avatarImg.src = info.thumbnailUrl;
+          avatarImg.alt = info.title;
+          avatarImg.hidden = false;
+          fallbackEl.style.display = "none";
+        } else {
+          avatarImg.hidden = true;
+          avatarImg.removeAttribute("src");
+          fallbackEl.style.display = "grid";
+        }
+      }
+
+      function prev() {
+        state.index = (state.index - 1 + state.items.length) % state.items.length;
+        render();
+      }
+
+      function next() {
+        state.index = (state.index + 1) % state.items.length;
+        render();
+      }
+
+      function shuffleDeck() {
+        state.items = shuffle(state.items);
+        state.index = 0;
+        render();
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", prev);
+      document.getElementById("nextBtn").addEventListener("click", next);
+      document.getElementById("shuffleBtn").addEventListener("click", shuffleDeck);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") prev();
+        if (e.key === "ArrowRight") next();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
